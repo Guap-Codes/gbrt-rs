@@ -1,0 +1,44 @@
+[package]
+name = "gbrt-rs"
+version = "0.2.0"
+edition = "2024"
+description = "Gradient Boosted Regression Trees in Rust"
+authors = ["Guap Codes"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Guap-Codes/gbrt-rs"
+keywords = ["machine-learning", "gradient-boosting", "regression", "classification"]
+categories = ["science", "algorithms"]
+
+[dependencies]
+ndarray = { version = "0.17", features = ["serde"] }
+rayon = "1.11"  # For parallel processing
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = { version = "2.0", features = ["serde"] }
+flate2 = "1.1.5"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+csv = "1.4"    # For data loading
+thiserror = "2.0"  # For error handling
+num-traits = "0.2.19"
+rand = "0.8"
+parquet = "57.1.0"
+arrow = "57.1.0"
+
+# Add other dependencies as needed
+
+[dev-dependencies]
+criterion = "0.7"  # For benchmarking
+proptest = "1.9"   # For property testing
+approx = "0.5.1"
+# tempfile = "3.23.0"
+
+#[[bench]]
+#name = "performance"
+#harness = false
+
+[features]
+default = []
+parallel = ["ndarray/rayon"]
+cli = []

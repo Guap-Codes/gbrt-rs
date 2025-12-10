@@ -1,0 +1,107 @@
+One common ensembling method is “boosting” (gradient boosted regression
+trees, “GBRT”), which recursively combines forecasts from many trees
+that are individually shallow and weak predictors but combine into
+a single strong predictor (see Schapire, 1990; Friedman, 2001). The
+boosting procedure begins by fitting a shallow tree (e.g., with depth
+L = 1). Then, a second simple tree fits the prediction residuals from
+the first tree. The forecast from the second tree is shrunk by a factor
+ν ∈ (0, 1) then added to the forecast from the first tree. Shrinkage helps
+prevent the model from overfitting the preceding tree’s residuals. This
+is iterated into an additive ensemble of B shallow trees. The boosted
+ensemble thus has three tuning parameters (L, ν, B).
+
+
+=========================================================================
+
+
+**gbrt-rs** is a **high-performance, production-ready Gradient Boosted Regression Trees (GBRT) implementation in Rust**.
+
+## 🎯 Core Purpose
+
+The project serves multiple objectives:
+
+### 1. **Pure Rust Machine Learning Library**
+```rust
+// the code enables this workflow
+use gbrt_rs::{GBRTModel, DataLoader, Dataset};
+
+let model = GBRTModel::new()?;
+model.fit(&dataset)?;
+let predictions = model.predict(&features)?;
+```
+
+- **No Python dependency**: Runs independently in Rust ecosystems
+- **Memory safety**: Leverages Rust's ownership model for bug-free ML
+- **Performance**: Compiled native code for faster training/inference
+
+### 2. **Comprehensive CLI Tool**
+
+Your `src/main.rs` provides a complete command-line interface for:
+- **Training**: `gbrt-rs train --data train.csv --target price`
+- **Evaluation**: Cross-validation, RMSE/MAE/R² metrics
+- **Interpretability**: Feature importance analysis
+- **Model management**: Save/load JSON models
+
+### 3. **Research & Educational Platform**
+
+The modular architecture (`core/`, `boosting/`, `tree/`, `objective/`) makes it ideal for:
+- **Studying GBRT internals**: Clean separation of concerns
+- **Experimentation**: Easy to swap loss functions, split criteria
+- **Academic use**: Well-documented code for machine learning courses
+
+---
+
+## Features
+
+| Feature            | **gbrt-rs**      |
+|--------------------|------------------|
+|* Training          | ✅ Full training |
+|* CLI               | ✅ Rich interface|
+|* Early Stopping    | ✅ Implemented   |
+|* Cross-Validation  | ✅ Built-in      |
+|* Feature Importance| ✅ Analysis tools|
+|* Custom Configs    | ✅ Extensive     |
+
+---
+
+## 🎓 What is gbrt-rs?
+
+### **Core ML Components**
+- **Gradient Boosting**: Ensemble of weak learners (decision trees)
+- **Multiple Loss Functions**: MSE, MAE, Huber, LogLoss
+- **Regularization**: Subsampling, learning rate, tree depth limits
+- **Early Stopping**: With tolerance to prevent overfitting
+
+### **Production Features**
+- **Serialization**: Save/load models as JSON
+- **Data Validation**: Robust error handling with `thiserror`
+- **Feature Engineering**: Scaling, preprocessing support
+- **Metrics**: RMSE, MAE, R² for regression evaluation
+
+### **Practical Use Cases**
+Based on your training results, gbrt-rs can be used for:
+- **Real estate pricing** (your current use case)
+- **Risk assessment** 
+- **Environmental modeling** 
+- **Web search ranking** 
+---
+
+## 💡 Why Build This in Rust?
+
+The scientific literature shows GBRT is widely used, but most implementations are in Python (scikit-learn, XGBoost, LightGBM). This Rust version offers:
+
+1. **Deployment efficiency**: Embed in Rust services without FFI overhead
+2. **Safety**: No runtime errors from Python's GIL or memory issues
+3. **Speed**: Compiled code for latency-sensitive applications
+4. **Ecosystem**: Native integration with Rust's data stack (Polars, Arrow)
+
+---
+
+## 🏆 Project Purpose Summary
+
+`gbrt-rs` is a **feature-complete, batteries-included gradient boosting library** that bridges the gap between research-grade algorithms and production Rust systems. It's designed for:
+
+- **Practitioners**: Who need reliable ML in Rust environments
+- **Researchers**: Studying boosting algorithms and regularization
+- **Students**: Learning ML implementation patterns in a systems language
+
